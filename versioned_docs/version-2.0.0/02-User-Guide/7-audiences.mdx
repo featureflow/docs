@@ -59,13 +59,50 @@ To use a saved audience in any feature's targeting:
 Notes:
 
 - An audience scoped to a single environment is only offered in that environment's targeting; audiences that apply to all environments are offered everywhere.
-- The conditions of a saved audience are read-only within the rule. To tweak the conditions for one feature only, switch **Match users by** back to **Define inline** and edit them there.
+- The conditions of a saved audience are read-only within the rule. To change the audience itself, click **Edit audience** on the rule. To tweak the conditions for one feature only, switch **Match users by** back to **Define inline** and edit them there.
 - Rules using an audience are evaluated just like inline rules — top to bottom, first match wins, with all of the audience's conditions combined with AND logic.
 
 ## Managing Audiences
 
-Your project's audiences are listed on the **Audiences** tab of the project page. For each audience you can see its conditions, its scope (all environments or a specific one), and **where it is used** — with links to the targeting of each feature and environment referencing it. From here you can also edit or delete audiences.
+Your project's audiences are listed on the **Audiences** tab of the project page. For each audience you can see its conditions, its scope (all environments or a specific one), and **where it is used**, with links to the targeting of each feature and environment that uses it. From here you can also edit or delete audiences.
 
 ![Saved audiences list on the project page](/img/2-0/audiences-list-for-project.png)
 
-Because an audience is shared, editing it changes the targeting of **every feature that uses it** — the where-used list shows you the impact before you make a change.
+## Editing an Audience
+
+Each rule that uses an audience holds its own copy of the audience's conditions. Changing the audience does not change those rules until you apply the change to them, so you decide which features get the new conditions and when.
+
+To edit an audience, click the pencil icon on the **Audiences** tab, or **Edit audience** on any targeting rule that uses it. The dialog lists every feature and environment that uses the audience, below the conditions:
+
+<img src="/img/2-0/audiences-edit-audience-features.png" alt="Edit audience dialog listing the features that use the audience" width="70%" />
+
+1. Change the name, scope or conditions
+2. Tick the features to apply the new conditions to. They are all ticked to start with, and **Select all** ticks or clears the whole list
+3. Click **Save and update N features**
+
+The audience is saved, and the ticked features are updated with the new conditions. Unticked features keep the old conditions until you update them.
+
+Some rows cannot be ticked, and the dialog says why:
+
+- You do not have rights to change a production environment
+- A change to that feature is already awaiting approval
+- You opened the dialog from that feature's own Targeting page. Save the audience, then save the targeting on that page
+
+### Approvals
+
+If an environment requires [approval](/approvals) for changes, its row is marked **Needs approval**. Saving sends an approval request for each of those features, and the new conditions apply there once the request is approved. You can add a comment for the approver in the dialog.
+
+### Out-of-date features
+
+A feature that still uses an audience's old conditions is marked out of date:
+
+![Out-of-date features on the Audiences tab](/img/2-0/audiences-out-of-date.png)
+
+- On the **Audiences** tab, its **Used by** chip is orange and the row shows **N out of date · Review**. Click it to open the audience and update the features
+- On the feature's **Targeting** tab, the rule shows a warning. Click **Show current** to see the audience's current conditions
+
+Renaming an audience does not make features out of date. Only a change to the conditions does.
+
+### Changing an audience's environment
+
+An audience scoped to one environment can only be used in that environment. You cannot change **Applies to** in a way that would leave a rule in another environment using the audience. Remove the audience from those rules first.

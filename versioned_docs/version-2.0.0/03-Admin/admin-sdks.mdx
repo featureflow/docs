@@ -14,6 +14,45 @@ will reach, and to explain where your SDK request volume comes from.
 
 ![Admin SDKs](/img/2-0/admin-sdks.png)
 
+## SDK polling
+
+Server SDKs keep a local copy of your flag configuration and poll Featureflow for changes. The
+**SDK polling** card sets how often they do that for the whole organisation, so you can change
+it without touching code or redeploying.
+
+![SDK polling interval](/img/2-0/admin-sdks-polling.png)
+
+- Choose an interval from **10 seconds** to **1 hour**. **Default** is 20 seconds.
+- Running SDKs pick up the new interval on their next poll.
+- Only organisation admins can change it.
+
+A shorter interval means flag changes reach your servers sooner and each instance makes more
+requests; a longer one does the opposite. SDK requests are what the [Billing](/Admin/billing)
+page counts.
+
+### Per-environment override
+
+An environment can use a different interval from the organisation, for example a short one in
+test and a longer one in production. Go to **Admin → Projects**, edit the environment and set
+**SDK polling interval**. Leave it on the default to follow the organisation setting. See
+[Updating an Environment](projects-and-environments#updating-an-environment).
+
+### Which SDKs follow it
+
+| SDK | Follows the interval set here |
+|---|---|
+| Node.js | Yes, from 0.7.0 |
+| Java | Yes, from 1.3.0 |
+| Go, Python, Ruby, .NET | No. These keep the interval set in code |
+| iOS, Android, React Native | No |
+| JavaScript, React | Not applicable. Browser SDKs do not poll on this interval |
+
+Older versions of the Node.js and Java SDKs also keep the interval set in code. The
+[SDK versions](#sdk-versions) table below shows which versions are connecting.
+
+If polling is turned off in code (an interval of `0`), it stays off. The setting here never
+turns polling on for an SDK that has disabled it.
+
 ## Connections by environment
 
 The first card answers the most basic question — *which environments are SDKs actually talking
