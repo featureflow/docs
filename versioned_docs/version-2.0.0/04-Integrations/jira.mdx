@@ -18,6 +18,11 @@ If your Jira site has **Featureflow – Feature Flags for Jira (Legacy)** instal
 minutes and keeps all of your existing Jira issue links.
 :::
 
+:::caution Flags missing from Jira?
+Jira's new development panel does not currently show feature flags. Your links are safe, and you can
+[switch back to the classic panel](#flags-missing-from-jira) to see them.
+:::
+
 ## Installation
 
 ### 1. Generate Integration Token in Featureflow
@@ -83,6 +88,20 @@ site; after migrating, they open [app.featureflow.com](https://app.featureflow.c
 ## Linking Features to Jira Issues
 
 In Featureflow, edit any feature and add Jira issue keys (e.g., `PROJ-123`) to the **Jira Issues** field. These will automatically appear in Jira's Development Panel for that issue.
+
+## Flags missing from Jira? {#flags-missing-from-jira}
+
+Jira's new development panel does not currently show feature flags from Featureflow. Your flags are still
+linked and still syncing. To see them, switch back to the classic panel:
+
+1. Open any Jira issue and find the **Development** panel on the right.
+2. Click the settings icon in the corner of the panel.
+3. Turn off **New development panel**.
+4. In the **Switching to classic experience** window, pick some feedback and click **Send feedback and
+   switch**, or click **Switch without feedback**. Telling Atlassian that you need feature flags in the
+   new panel helps.
+
+Your flags appear under **Releases** in the classic panel.
 
 ## Uninstalling
 
