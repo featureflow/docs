@@ -10,7 +10,7 @@ slug: /jira-integration
 This integration is for Jira Cloud only.
 :::
 
-With Featureflow's Jira integration, you can view and link feature flags directly from Jira's Development Panel. Any Jira issue IDs linked to your feature flags will automatically sync to appear in Jira.
+With Featureflow's Jira integration, you can see the state of your feature flags on the Jira issues they belong to, and link or create flags from there. Linked flags appear in the [Featureflow panel](#the-featureflow-panel) on each issue, and in Jira's classic Development Panel.
 
 :::tip Using the legacy Jira app?
 If your Jira site has **Featureflow – Feature Flags for Jira (Legacy)** installed, see
@@ -19,8 +19,9 @@ minutes and keeps all of your existing Jira issue links.
 :::
 
 :::caution Flags missing from Jira?
-Jira's new development panel does not currently show feature flags. Your links are safe, and you can
-[switch back to the classic panel](#flags-missing-from-jira) to see them.
+Jira's new development panel does not currently show feature flags. Your links are safe. Use the
+[Featureflow panel](#the-featureflow-panel) on the issue instead, or
+[switch back to the classic development panel](#flags-missing-from-jira).
 :::
 
 ## Installation
@@ -85,14 +86,62 @@ in Jira's Development Panel.
 The legacy app's **Create flag** and **Link flag** buttons opened your old `yourdomain.featureflow.io`
 site; after migrating, they open [app.featureflow.com](https://app.featureflow.com).
 
+## The Featureflow panel
+
+Every Jira issue has a **Featureflow** panel in the right-hand column. It works with both the new and the
+classic Jira development panels. If it is collapsed, click it to open it.
+
+For each flag linked to the issue, the panel shows:
+
+- The flag's name, project and key. Click the name to open the flag in Featureflow.
+- Whether the flag is **On** or **Off** in each environment, with production first. Click an environment to
+  open its targeting page.
+- **Pending approval**, if a change to that environment is waiting for review.
+
+Click **Details** on a flag to see more:
+
+- Its description, maintainer and variants.
+- The targeting rules in each environment, in the order they are checked. The first rule that matches
+  decides which variant someone gets.
+- When each environment was last changed.
+
+Click **Full view** to see every linked flag in one table, with production separate from your other
+environments.
+
+The panel loads the current state from Featureflow when you open it. Click **Refresh** to load it again.
+
+### Link or create a flag from an issue
+
+- **Link flag** opens Featureflow so you can pick an existing flag to link to the issue.
+- **Create flag** opens Featureflow so you can create a flag that is already linked to the issue.
+
+When you return to Jira, click **Refresh** to see the flag.
+
+### Who can see the panel
+
+Anyone who can view the Jira issue can see its linked flags, including their targeting rules. They do not
+need a Featureflow account. The panel is read-only: to change a flag, open it in Featureflow, where your
+usual roles and approvals apply.
+
+### If the panel is missing or empty
+
+- **There is no Featureflow panel:** ask a Jira admin to check that the Featureflow app is installed and up
+  to date in **Manage apps**.
+- **It says the site is not connected:** a Jira admin needs to [connect Featureflow to Jira](#3-connect-featureflow-to-jira).
+- **It says no flags are linked:** check that the flag lists this issue's key, and that the flag is not
+  archived.
+
 ## Linking Features to Jira Issues
 
-In Featureflow, edit any feature and add Jira issue keys (e.g., `PROJ-123`) to the **Jira Issues** field. These will automatically appear in Jira's Development Panel for that issue.
+In Featureflow, edit any feature and add Jira issue keys (e.g., `PROJ-123`) to the **Jira Issues** field. The flag then appears in the Featureflow panel on that issue, and in Jira's classic Development Panel.
 
 ## Flags missing from Jira? {#flags-missing-from-jira}
 
 Jira's new development panel does not currently show feature flags from Featureflow. Your flags are still
-linked and still syncing. To see them, switch back to the classic panel:
+linked and still syncing.
+
+You can see them in the [Featureflow panel](#the-featureflow-panel) on the same issue. If you would rather
+have them in the development panel, switch back to the classic version:
 
 1. Open any Jira issue and find the **Development** panel on the right.
 2. Click the settings icon in the corner of the panel.
