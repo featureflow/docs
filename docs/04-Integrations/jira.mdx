@@ -54,7 +54,8 @@ Search for "Featureflow" and click **Get it now**.
 
 ### 3. Connect Featureflow to Jira
 
-In Jira Settings, go to **Manage apps** and click **FeatureFlow Configuration**.
+In Jira, click the **Settings** cog and select **Marketplace apps**. Then click **FeatureFlow Configuration**
+under **Apps** in the left sidebar.
 
 ![FeatureFlow Config Menu](/img/2-0/admin-integrations-jira-admin-featureflow-config-menu.png)
 
@@ -74,7 +75,7 @@ the old per-domain Featureflow sites (`yourdomain.featureflow.io`). The current 
 
 To migrate:
 
-1. In Jira, go to **Settings** → **Apps** → **Manage apps** and uninstall
+1. In Jira, go to **Settings** → **Marketplace apps** → **Manage apps** and uninstall
    **Featureflow – Feature Flags for Jira (Legacy)**.
 2. Follow the [installation steps](#installation) above: generate an integration token at
    [app.featureflow.com](https://app.featureflow.com/admin/integrations), install the new Featureflow app
@@ -132,7 +133,7 @@ usual roles and approvals apply.
 ### If the panel is missing or empty
 
 - **There is no Featureflow panel:** ask a Jira admin to check that the Featureflow app is installed and up
-  to date in **Manage apps**.
+  to date in **Settings** → **Marketplace apps** → **Manage apps**.
 - **It says the site is not connected:** a Jira admin needs to [connect Featureflow to Jira](#3-connect-featureflow-to-jira).
 - **It says no flags are linked:** check that the flag lists this issue's key, and that the flag is not
   archived.
@@ -162,5 +163,5 @@ Your flags appear under **Releases** in the classic panel.
 
 To remove the integration:
 
-1. In **Jira**: Go to **Manage apps** → **FeatureFlow Configuration** and click **Disconnect**
+1. In **Jira**: Go to **Settings** → **Marketplace apps** → **FeatureFlow Configuration** and click **Disconnect**
 2. In **Featureflow**: Navigate to [Administration → Integrations](https://app.featureflow.com/admin/integrations) and click the trash icon next to the Jira integration
